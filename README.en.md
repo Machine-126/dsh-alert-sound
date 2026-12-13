@@ -91,8 +91,8 @@ Available sounds: Ding-dong / Low / Tap / Alert / Voice / Custom / Mute.
 
 | DSH version | Behaviour |
 |---|---|
-| `0.2.1-rc.2` | ✅ everything (the version this build was verified on) |
-| `0.2.0-rc.2` | ✅ everything |
+| `0.3.0-rc.1` | ✅ everything (the version this build was verified on) |
+| `0.2.0-rc.2` – `0.2.2-rc.5` | ✅ everything |
 | older | ⚠️ completion and error only; approval and question stay silent |
 
 Web Audio is required for the tones; voice uses the browser's speech synthesis and degrades to a tone when unavailable.

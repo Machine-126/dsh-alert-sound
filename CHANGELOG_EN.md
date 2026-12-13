@@ -2,7 +2,14 @@
 
 [中文](./CHANGELOG.md) | English
 
-Versions follow [Semantic Versioning](https://semver.org/). The `0.3.x` run (2026-09-08) focused on **DSH 0.1.2+ compatibility** and **alert reliability**; `0.3.15` (2026-10-06) moved the plugin onto **DSH 0.2.0-rc.2**; `0.3.16` (2026-10-06) fixed the rc2 regression where "output complete" stopped reading the reply body; `0.3.17` (2026-10-21) rebuilt the settings page and the banner on the Host's own controls and theme.
+Versions follow [Semantic Versioning](https://semver.org/). The `0.3.x` run (2026-09-08) focused on **DSH 0.1.2+ compatibility** and **alert reliability**; `0.3.15` (2026-10-06) moved the plugin onto **DSH 0.2.0-rc.2**; `0.3.16` (2026-10-06) fixed the rc2 regression where "output complete" stopped reading the reply body; `0.3.17` (2026-10-21) rebuilt the settings page and the banner on the Host's own controls and theme; `0.3.18` (2026-12-13) adapted the plugin to **DSH 0.3.0-rc.1** (`uiSession.sessionStatus` sub-service and React 19) while keeping 0.2.x compatibility.
+
+## [0.3.18]
+
+### Fixed (DSH 0.3.0-rc.1 adaptation)
+- **Adapted to the split `uiSession.sessionStatus` sub-service**: DSH `0.3.0-rc.1` moved `sessionStatus` out of `uiSession` into `@deepseek-ai/dsh-client-ui-session-status` (registered as Cordis sub-service `uiSession.sessionStatus`), and Cordis rejects dotted sub-service property reads when uninjected. The plugin now injects and subscribes to `uiSession.sessionStatus` first, while keeping a guarded fallback to the legacy `uiSession.sessionStatus` property for `0.2.0-rc.2`–`0.2.2-rc.5`.
+- **Deferred the legacy unavailability warning**: wait 3 seconds before warning so `0.3.0-rc.1` does not emit a false warning when `uiSession` activates before `uiSession.sessionStatus`.
+- **Manifest and peer dependencies**: added `@deepseek-ai/dsh-client-ui-session-status` to `dsh.client.inject`, and widened `peerDependencies.react` to `^18.2.0 || ^19.0.0` for React 19 in `0.3.0-rc.1`.
 
 ## [0.3.17]
 

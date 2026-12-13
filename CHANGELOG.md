@@ -2,7 +2,14 @@
 
 [English](./CHANGELOG_EN.md) | 中文
 
-版本遵循 [语义化版本](https://semver.org/lang/zh-CN/)。`0.3.x` 一批（2026-09-08）集中解决 **DSH 0.1.2+ 兼容性**与**提醒可靠性**；`0.3.15`（2026-10-06）把插件抬到 **DSH 0.2.0-rc.2**；`0.3.16`（2026-10-06）修好 rc2 上「完成」不念正文的回归；`0.3.17`（2026-10-21）把设置页与悬浮提示换成宿主自己的控件与主题。
+版本遵循 [语义化版本](https://semver.org/lang/zh-CN/)。`0.3.x` 一批（2026-09-08）集中解决 **DSH 0.1.2+ 兼容性**与**提醒可靠性**；`0.3.15`（2026-10-06）把插件抬到 **DSH 0.2.0-rc.2**；`0.3.16`（2026-10-06）修好 rc2 上「完成」不念正文的回归；`0.3.17`（2026-10-21）把设置页与悬浮提示换成宿主自己的控件与主题；`0.3.18`（2026-12-13）适配 **DSH 0.3.0-rc.1**（`uiSession.sessionStatus` 子服务与 React 19），同时保持对 0.2.x 的兼容。
+
+## [0.3.18]
+
+### 修复（DSH 0.3.0-rc.1 适配）
+- **适配拆分后的 `uiSession.sessionStatus` 子服务**：DSH `0.3.0-rc.1` 将 `sessionStatus` 从 `uiSession` 拆至独立包 `@deepseek-ai/dsh-client-ui-session-status`（Cordis 子服务 `uiSession.sessionStatus`），且未声明 `inject` 直接读取点分属性会被 Cordis 拦截抛错。插件现优先注入并订阅 `uiSession.sessionStatus`，同时保留带异常保护的 `uiSession.sessionStatus` 属性回退路径，兼容 `0.2.0-rc.2`–`0.2.2-rc.5`。
+- **延迟旧宿主降级告警**：仅在确认无 `uiSession.sessionStatus` 子服务也无旧版属性 3 秒后再打印警告，避免 `0.3.0-rc.1` 上 `uiSession` 先于 `uiSession.sessionStatus` 就绪时误报。
+- **清单与对等依赖**：`dsh.client.inject` 补充 `@deepseek-ai/dsh-client-ui-session-status`；`peerDependencies.react` 放宽为 `^18.2.0 || ^19.0.0`，匹配 `0.3.0-rc.1` 的 React 19 升级。
 
 ## [0.3.17]
 
