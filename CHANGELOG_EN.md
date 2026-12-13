@@ -2,7 +2,13 @@
 
 [中文](./CHANGELOG.md) | English
 
-Versions follow [Semantic Versioning](https://semver.org/). The `0.3.x` run (2026-09-08) focused on **DSH 0.1.2+ compatibility** and **alert reliability**; `0.3.15` (2026-10-06) moved the plugin onto **DSH 0.2.0-rc.2**; `0.3.16` (2026-10-06) fixed the rc2 regression where "output complete" stopped reading the reply body; `0.3.17` (2026-10-21) rebuilt the settings page and the banner on the Host's own controls and theme; `0.3.18` (2026-12-13) adapted the plugin to **DSH 0.3.0-rc.1** (`uiSession.sessionStatus` sub-service and React 19) while keeping 0.2.x compatibility.
+Versions follow [Semantic Versioning](https://semver.org/). The `0.3.x` run (2026-09-08) focused on **DSH 0.1.2+ compatibility** and **alert reliability**; `0.3.15` (2026-10-06) moved the plugin onto **DSH 0.2.0-rc.2**; `0.3.16` (2026-10-06) fixed the rc2 regression where "output complete" stopped reading the reply body; `0.3.17` (2026-10-21) rebuilt the settings page and the banner on the Host's own controls and theme; `0.3.18` (2026-12-13) adapted the plugin to **DSH 0.3.0-rc.1** (`uiSession.sessionStatus` sub-service and React 19) while keeping 0.2.x compatibility; `0.3.19` (2026-12-13) added a "Subagent alerts" toggle (off by default) to silence subagent completion/error/stall noise.
+
+## [0.3.19]
+
+### Added / Improved
+- **Added a "Subagent alerts" toggle (off by default)** (addresses [#3](https://github.com/Machine-126/dsh-alert-sound/issues/3)): when a main agent fans out multiple subagents (including workflow children and Agent Team members), subagent **Output complete / Error / Stalled** alerts and error-repeat timers are silenced by default, while ordinary background sessions, manual forks, and `side` conversations still alert normally (detected via `SessionSummary.origin === "subagent"` and `sessions.subagentAddress(id)`).
+- **Subagent blocking interactions still alert**: even with "Subagent alerts" off, subagent **Needs approval / Needs answer** alerts continue to fire so the parent task never stalls silently waiting on user input.
 
 ## [0.3.18]
 
