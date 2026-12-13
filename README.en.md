@@ -1,7 +1,7 @@
 # dsh-alert-sound
 
 <div align="center">
-  <b>Know when DeepSeek Harness needs you: distinct tones or spoken voice (zh/en) for approval, question, completion and error — no need to watch the screen.</b><br /><br />
+  <b>Know when DeepSeek Harness is waiting on you — without watching the screen</b><br /><br />
   <a href="https://www.npmjs.com/package/@machine-126/dsh-alert-sound"><img alt="npm version" src="https://img.shields.io/npm/v/@machine-126/dsh-alert-sound" /></a>
   <a href="https://www.npmjs.com/package/@machine-126/dsh-alert-sound"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@machine-126/dsh-alert-sound" /></a>
   <a href="https://github.com/Machine-126/dsh-alert-sound/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Machine-126/dsh-alert-sound" /></a>
@@ -11,144 +11,136 @@
   <a href="./README.md">中文</a> · <a href="./README.en.md"><b>English</b></a>
 </div>
 
-## Why this exists
+## What it is
 
-A DSH task often runs for minutes. The hard part is not the wait — it is that **the run has already stopped and is waiting for you while you are somewhere else**: an approval sits in a dialog, a question hangs unanswered, and the whole chain just stands still.
+Long DeepSeek Harness (DSH) runs often push you into another window while you wait. The annoying part isn't the wait itself — it's realizing ten minutes later that **DSH stopped right after you left, waiting for an approval or an answer**.
 
-This plugin turns "it's your turn" into **sound**: a different tone per kind, or a spoken sentence naming what is actually blocking. Go do something else; come back when you hear it.
+This plugin turns those moments into **clear audio alerts**: a distinct chime per event, or spoken speech telling you what is blocking or what finished. You can focus elsewhere and come back when you hear it.
 
 ## Highlights
 
-- **Five kinds, distinct tones** — needs approval / needs answer / output complete / error, plus an experimental **Stalled**.
-- **Speaks the detail** — tool name and reason for an approval, the question text for a question; "output complete" can read out the final reply (with Read-aloud on).
-- **Works in the background** — switching tabs or minimising the window keeps the alerts coming.
-- **Never silently fails** — if browser speech synthesis drops the utterance, that kind's tone plays instead.
-- **Repeats until handled** — approval and question re-alert at your chosen interval.
-- **No network at all** — not a single request; everything happens in the browser.
+- **Four alert kinds, each customizable**: Needs approval, Needs answer, Output complete, and Error — with individual toggles, sounds, and preview buttons.
+- **Speaks the useful context**: With **Voice**, approvals speak the tool name and reason, and questions speak the question text. Turn on **Read-aloud** to hear the final reply on completion (code blocks and Markdown syntax are stripped automatically).
+- **Stay focused, skip the noise**: Turn on **Only when unfocused** so it stays quiet while you're already looking at DSH, mute temporarily with one click, and leave subagent completions/errors muted by default (while still alerting on subagent approvals and questions).
+- **Reliable fallback & repeats**: Blocking approvals and questions repeat on your schedule until handled. If browser speech synthesis silently drops a sentence, the plugin plays that kind's fallback tone instead.
+- **Session-aware notifications**: System notifications include the session title and switch you to that session when clicked.
+- **100% local**: Zero network requests; nothing leaves your browser.
 
 ## Install
 
-npm (prebuilt, no build-script approval needed):
+Recommended via npm (no build scripts required):
 
 ```sh
 dsh plugin --profile web add @machine-126/dsh-alert-sound
 ```
 
-> Replace `web` with your own profile name — **the desktop app usually uses `desktop`**. Run `dsh plugin --profile <name> list` first if you are unsure.
+> Replace `web` with your active profile name (**desktop users usually need `desktop`**). Run `dsh plugin --profile <name> list` if you are not sure.
 
-From GitHub (plain JS, no build step):
+You can also install directly from GitHub (plain client JS, no build step):
 
 ```sh
 dsh plugin --profile web add github:Machine-126/dsh-alert-sound
 ```
 
-From a local checkout (**the path must be absolute**; it installs as a `link:`):
+Or from a local folder (**must be an absolute path**):
 
 ```sh
 dsh plugin --profile web add D:\path\to\dsh-alert-sound
 ```
 
-After installing, **restart dsh** (the desktop app reloads a newly installed plugin only on restart), then open **Settings → 提醒音 / Alerts** to configure it.
+**Restart DSH** after installing (the desktop app loads newly installed plugins on restart), then open **Settings → Alerts** (or **提醒音** in Chinese).
 
-To hack on it: all the logic lives in `lib/client.js`, there is **no build step**, and a page refresh picks up your changes (`prepublishOnly` runs `node --check` before publishing).
-
-## The five kinds
+## Alert kinds & sounds
 
 | Kind | When it fires | Default sound | Dot |
 |---|---|---|---|
-| Needs approval | the agent wants to run something sensitive and waits for your "allow" | Alert (square triple) | amber |
-| Needs answer | the agent asked you a question and waits for a reply | Tap (quick double) | purple |
-| Output complete | a turn finished | Ding-dong (rising pair) | green |
-| Error | the turn failed | Low (falling sawtooth) | red |
-| Stalled (experimental) | with "Stall detection" on, no progress for a while | Low | orange |
+| Needs approval | The agent needs permission to run an action | Alert | Amber |
+| Needs answer | The agent asked you a question | Tap | Purple |
+| Output complete | A turn finished | Ding-dong | Green |
+| Error | A turn ended in error | Low | Red |
 
-> What it watches: `running` and the pending interaction's kind from `uiSession.sessionStatus`, plus the session snapshot's `lastAgentError`.
+Available sounds: **Ding-dong / Low / Tap / Alert / Voice / Custom / Silent (notify only)**.
 
-> The fifth kind is off by default: **it only fires once "Stall detection" is enabled**. It judges by the session's update timestamp, so it is a heuristic.
+- **Voice vs. Read-aloud**: Approvals and questions speak their details automatically whenever their sound is set to **Voice**. For **Output complete**, reading the assistant's reply is off by default for speed and privacy — turn on **Read-aloud** in the Voice section to speak the final reply (up to 400 characters).
+- **Silent (notify only) vs. the toggle**: Choosing **Silent (notify only)** keeps system notifications and the debug toast active while muting audio. Turning off the toggle beside a kind disables that alert completely.
+- **Custom sounds**: Upload any local audio file up to 2 MB per kind (saved in browser `localStorage`, with a one-click clear button).
 
-Available sounds: Ding-dong / Low / Tap / Alert / Voice / Custom / Mute.
+## Settings overview
 
-> **About the "Voice" option**: approval and question speak the pending detail (tool name, reason, question text); **"Output complete" needs Read-aloud as well**, otherwise only the kind name is spoken. The body is capped at 400 characters.
+Settings under **Settings → Alerts** are organized into four groups:
 
-## Settings reference
+| Group | Setting | What it does | Default |
+|---|---|---|---|
+| **General** | Volume | Master volume (0%–200%) | 70% |
+| | Temporary mute | Off / 30 min / 1 hour / Until turned off | Off |
+| | Scope | All sessions / Current session only | All sessions |
+| | Only when unfocused | Alert only when the window is unfocused or the tab is in the background | Off |
+| | Subagent alerts | When off, mutes subagent / workflow completions and errors while keeping their approvals and questions | Off |
+| | Repeat | Replay pending approvals/questions at an interval until answered (Off / 10s / 20s / 30s) | Every 20s |
+| | System notification | Show OS/browser notifications with the session title; click to switch to that session | Off |
+| **Alert types** | 4 alert rows | Individual toggle, sound picker, preview, and custom audio upload/clear | All enabled |
+| **Voice** | *(Conditional)* | **Shown only when at least one alert kind uses Voice** | — |
+| | Read-aloud | Speak the final reply on completion (code blocks & Markdown stripped) | Off |
+| | Voice rate | Slow / Normal / Fast | Normal |
+| | Voice | Auto / choose from system speech voices available to the browser | Auto |
+| **Advanced & debug** | Do-not-disturb | Quiet hours by whole clock hour | Off |
+| | Language | Auto (follow DSH host locale) / 中文 / English | Auto |
+| | Debug toast | Show a 3.6s top banner and log debug details to the browser console | Off |
 
-| Option | What it does | Default |
-|---|---|---|
-| Master volume | 0–200% | 70% |
-| Scope | all sessions / current session only | all sessions |
-| Subagent alerts | Whether subagent / workflow child completions, errors and stalls alert (approvals and questions always alert) | off |
-| Repeat | off / 10 / 20 / 30 s, until handled | 20 s |
-| System notification | browser notification (visible in the background) | off |
-| Read-aloud | whether "output complete" speaks the final reply (sound must be Voice) | off |
-| Stall detection | experimental; enables the fifth kind | off |
-| Floating banner | top-of-screen banner, gone after 3.6 s | off |
-| Voice rate | slow / normal / fast | normal |
-| Do-not-disturb | start and end hour; nothing plays in between | off |
-| Language | auto / 中文 / English | auto |
-
-**Restore defaults** sits at the bottom (with a confirmation).
+**Restore defaults** sits at the bottom with a confirmation prompt (uploaded custom audio clips are preserved).
 
 ## Compatibility
 
-| DSH version | Behaviour |
+| DSH version | Status |
 |---|---|
-| `0.3.0-rc.1` | ✅ everything (the version this build was verified on) |
-| `0.2.0-rc.2` – `0.2.2-rc.5` | ✅ everything |
-| older | ⚠️ completion and error only; approval and question stay silent |
-
-Web Audio is required for the tones; voice uses the browser's speech synthesis and degrades to a tone when unavailable.
+| `0.3.0-rc.1` | Full support (verified on live host) |
+| `0.2.0-rc.2` – `0.2.2-rc.5` | Full support |
+| Older versions | Completion and error only; approvals and questions stay silent |
 
 ## FAQ
 
-**Installed it, but nothing plays at all.**
-Browsers only start audio after a user gesture — **click anywhere on the page** once. Then check that the kind's sound is not Mute, the master volume is not 0, and Do-not-disturb is off.
+**1. No sound at all after installing?**
+Browsers block audio until your first interaction on the page — **click anywhere inside DSH** and try preview again. Also check that Volume is above 0, Temporary mute and Do-not-disturb are off, the kind isn't set to **Silent (notify only)**, and **Only when unfocused** isn't suppressing alerts while you're looking at the window.
 
-**I only hear the tail of the tone.**
-Since 0.3.13 every playback is preceded by a 200 ms warm-up that wakes the audio device. If it still happens, please open an issue with your browser version.
+**2. I only hear the tail end of the chime.**
+Idle audio devices often take ~150 ms to wake up. The plugin inserts a 200 ms silent warm-up before every tone to prevent clipped beginnings; if it still happens on your hardware, please open an issue with your OS and browser details.
 
-**Approval and question never fire, but completion does.**
-That means an older DSH: approval/question detection relies on `uiSession.sessionStatus`, which needs **DSH ≥ 0.2.0-rc.2**.
+**3. Voice says "Output complete" without reading the reply.**
+Both must be set: **Output complete** uses **Voice**, and **Read-aloud** (which appears in the Voice section) is switched on. Also note that background sessions whose chat view is not open do not expose reply text to the browser, so they fall back to the short label.
 
-**Voice says "output complete" but no reply body.**
-You need both the **Voice** sound and the **Read-aloud** switch on — and only the completion kind reads a body. A **background session** (one no longer shown in the main area) has no body to read: the plugin only sees the text once that session's chat view is open, so it falls back to the fixed phrase.
+**4. Clicking a system notification switches to the session, but doesn't bring the desktop app window to the front.**
+Due to OS and Electron focus-stealing restrictions, `window.focus()` works when switching between browser tabs in the same window, but cannot force the DSH desktop window above other native apps. In that case, you'll still need to click the app icon in your taskbar/dock.
 
-**The floating banner never shows.**
-It is off by default; turn on "Floating banner" in settings.
-
-**The whole UI went blank after installing.**
-In a rare version mismatch the client can fail to boot. Roll back:
-
+**5. How do I uninstall if a host update breaks loading?**
 ```sh
 dsh plugin --profile <your-profile> remove @machine-126/dsh-alert-sound
 ```
 
 ## Privacy
 
-Everything runs in the browser: **no network requests**, no analytics or telemetry. It reads four things, in memory only — the session's running state and pending interaction (including tool name / reason / question text), the session list's `updatedAt` and `retainedBy` (to decide "current session"), the session snapshot's `lastAgentError` (to detect a failure), and **only while Read-aloud is on** the text of the last assistant reply.
+- **Zero network calls**: The plugin makes no outbound requests and uses no analytics or telemetry.
+- **In-memory only**: It reads session running state, pending interaction details, session titles, and errors purely in memory; the last assistant reply is read only when **Read-aloud** is enabled.
+- **Local persistence**: Only your settings (`dsh-alert-sound.v1`) and uploaded custom clips (`dsh-alert-sound.custom.v1`) are stored locally in `localStorage`.
 
-None of it is stored or sent anywhere; the only persisted data is your own settings (`localStorage` key `dsh-alert-sound.v1`, plus uploaded custom sounds under `dsh-alert-sound.custom.v1`).
+## Roadmap & Changelog
 
-## Roadmap
-
-- Done and planned: **[ROADMAP.md](./ROADMAP.md)**
-- Release history: **[CHANGELOG_EN.md](./CHANGELOG_EN.md)**
+- Roadmap: [ROADMAP.md](./ROADMAP.md)
+- Changelog: [CHANGELOG_EN.md](./CHANGELOG_EN.md)
 
 ## Acknowledgements
 
-The ideas and the shape of this plugin follow these projects; **the code is an independent implementation and reuses none of their source**:
+Inspired in approach and plugin layout by the projects below; **all code is written independently with zero shared source**:
 
-- Detection approach (`running` and the pending interaction → approval / question / completion): [dsh-session-notification](https://github.com/dingyi222666/dsh-session-notification) (BSD-3-Clause)
-- The "task finished" chime idea: [dsh-chime](https://github.com/HtO404/dsh-chime) (Apache-2.0)
-- Packaging and web-client plugin form: the official `docs/user/develop/basic/publish.md`, plus [dsh-plugin-tts](https://github.com/1624318455/dsh-plugin-tts), [dsh-status-rotator](https://github.com/01Virex/dsh-status-rotator) and [dsh-web-ui-notify](https://github.com/omdsh-dev/dsh-web-ui-notify)
+- State/interaction detection approach: [dsh-session-notification](https://github.com/dingyi222666/dsh-session-notification) (BSD-3-Clause)
+- Completion chime concept: [dsh-chime](https://github.com/HtO404/dsh-chime) (Apache-2.0)
+- Web client plugin structure: official `docs/user/develop/basic/publish.md`, plus [dsh-plugin-tts](https://github.com/1624318455/dsh-plugin-tts), [dsh-status-rotator](https://github.com/01Virex/dsh-status-rotator), and [dsh-web-ui-notify](https://github.com/omdsh-dev/dsh-web-ui-notify)
 
-The tones are original (waveforms and frequencies are this plugin's own). Please keep this acknowledgement.
+All built-in tones are original waveform synthesis. Please retain this acknowledgement when redistributing.
 
-## About this project
+## About
 
-Requirements and acceptance testing by [@Machine-126](https://github.com/Machine-126); the code was developed end-to-end by **DeepSeek Harness** (an AI coding agent).
-
-A single-maintainer side project, so replies may be slow; bugs and feature requests are welcome in [the issue tracker](https://github.com/Machine-126/dsh-alert-sound/issues).
+Defined and tested by [@Machine-126](https://github.com/Machine-126), developed with AI coding agents. Maintained in spare time — bug reports and ideas are welcome in [Issues](https://github.com/Machine-126/dsh-alert-sound/issues).
 
 ## License
 
-MIT
+[MIT](./LICENSE)

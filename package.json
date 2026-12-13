@@ -8,7 +8,7 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "description": "DSH web GUI notification alerts: distinct synthesized tones or a spoken voice (zh/en) for 'needs approval', 'needs answer', 'output complete', 'error' and an experimental 'stalled' — with per-kind enable/sound/volume/preview, repeat-until-answered, do-not-disturb hours, browser system notifications, read-aloud of the final reply, uploaded custom sounds and an i18n (zh/en) settings page.",
+  "description": "DSH web GUI alert sounds and notifications: synthesized tones or spoken voice (zh/en) for 'needs approval', 'needs answer', 'output complete' and 'error' — with only-when-unfocused gating, temporary mute, subagent noise filtering, Markdown-cleaned voice read-aloud, browser notifications, custom uploaded sounds and a grouped settings page.",
   "author": "8bitSky <110947785+Machine-126@users.noreply.github.com>",
   "repository": {
     "type": "git",
