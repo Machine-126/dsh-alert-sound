@@ -11,11 +11,11 @@
   <a href="./README.md">中文</a> · <a href="./README.en.md"><b>English</b></a>
 </div>
 
-## What it is
+## Why this exists
 
-Long DeepSeek Harness (DSH) runs often push you into another window while you wait. The annoying part isn't the wait itself — it's realizing ten minutes later that **DSH stopped right after you left, waiting for an approval or an answer**.
+A DSH run often takes minutes, even tens of minutes. When you switch windows, join a meeting, or work on something else, the worst part isn't that it's slow — it's that **it already finished, got stuck, or didn't know what to do and is just sitting there waiting** — an approval hangs in the window, a question sits unanswered, and the whole task stalls in place.
 
-This plugin turns those moments into **clear audio alerts**: a distinct chime per event, or spoken speech telling you what is blocking or what finished. You can focus elsewhere and come back when you hear it.
+This plugin turns "Boss, what now?" into **sound**: distinct chimes per situation, or spoken speech telling you what it's asking or where it went wrong. Go do something else; come back when you hear it.
 
 ## Highlights
 
