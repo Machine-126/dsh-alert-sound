@@ -2,7 +2,31 @@
 
 [中文](./CHANGELOG.md) | English
 
-Versions follow [Semantic Versioning](https://semver.org/). The `0.3.x` run (2026-09-08) focused on **DSH 0.1.2+ compatibility** and **alert reliability**; `0.3.15` (2026-10-06) moved the plugin onto **DSH 0.2.0-rc.2**; `0.3.16` (2026-10-06) fixed the rc2 regression where "output complete" stopped reading the reply body; `0.3.17` (2026-10-21) rebuilt the settings page and the banner on the Host's own controls and theme; `0.3.18` (2026-12-13) adapted the plugin to **DSH 0.3.0-rc.1** (`uiSession.sessionStatus` sub-service and React 19) while keeping 0.2.x compatibility; `0.3.19` (2026-12-13) added a "Subagent alerts" toggle (off by default) to silence subagent completion/error/stall noise.
+Versions follow [Semantic Versioning](https://semver.org/). Key milestones: `0.4.0` (2026-12-13) focuses on day-to-day quietness (only-when-unfocused gating, temporary mute), Markdown-cleaned voice read-aloud, a grouped settings layout, and rewritten docs; the `0.3.x` run adapted the plugin from DSH `0.1.2` through `0.3.0-rc.1`, aligned UI primitives with the host, and added subagent noise filtering.
+
+## [0.4.0]
+
+### Added
+- **Only when unfocused**: optional toggle to alert only while the DSH window is unfocused or the browser tab is in the background.
+- **Temporary mute**: one-click presets for **30 min / 1 hour / Until turned off** (timed mutes display the expiry time and can be cleared immediately by switching back to Off).
+- **Browser voice picker & Markdown speech cleaning**:
+  - Added a local **Voice** selector under Voice settings (`speechSynthesis.getVoices()`), sorting voices matching the active language first.
+  - Before speaking the final reply on completion, `cleanForSpeech()` strips fenced code blocks (replaced with `"code omitted"`), table dividers, HTML tags, Markdown links/headings/quotes/list markers, and inline backticks while preserving underscores in `snake_case` identifiers.
+- **Session-aware system notifications**: notifications include the session title and clicking them switches to that session via `uiWorkspace.openSession` (and focuses the tab in same-window browsers; desktop focus-stealing remains governed by OS/Electron policies).
+
+### Improved
+- **Grouped settings layout**: organized into **General**, **Alert types**, **Voice**, and **Advanced & debug**; the **Voice** section stays hidden until at least one alert kind uses **Voice**, **Language** and **Debug toast** move to Advanced & debug, and `Auto` language follows the DSH host `locale` service first.
+- **Renamed "Mute" to "Silent (notify only)"**: clarifies the difference between muting audio only vs. disabling the kind's toggle.
+- **Debug toast**: enabling **Debug toast** also prints structured `console.debug` logs alongside the 3.6s top banner.
+- **DSH 0.3 detail accuracy**: approvals resolve localized `PendingApproval.displayReason` first, error detection honors `completionFailed` in addition to `lastAgentError`, and the old untested disclaimer under Error is removed.
+- **Custom sound polish**: added user-facing feedback for >2 MB files, `localStorage` quota errors, and empty previews, plus an uploaded status label and a **Clear** button.
+- **Rewritten documentation**: rewrote `README.md`, `README.en.md`, and `ROADMAP.md` in plain, user-friendly prose, and updated `SECURITY.md` and `package.json`.
+
+### Removed
+- **Removed experimental "Stalled" / stall detection**: removed the `updatedAt`-based heuristic, the 5-second poll, and its two settings rows due to high false-positive risk.
+
+### Fixed
+- **Disabling an alert kind toggle now stops the whole alert pipeline**: turning off a kind's `Switch` now suppresses system notifications, the debug toast, and repeat timers in addition to audio.
 
 ## [0.3.19]
 
