@@ -76,6 +76,7 @@ Available sounds: Ding-dong / Low / Tap / Alert / Voice / Custom / Mute.
 |---|---|---|
 | Master volume | 0–200% | 70% |
 | Scope | all sessions / current session only | all sessions |
+| Subagent alerts | Whether subagent / workflow child completions, errors and stalls alert (approvals and questions always alert) | off |
 | Repeat | off / 10 / 20 / 30 s, until handled | 20 s |
 | System notification | browser notification (visible in the background) | off |
 | Read-aloud | whether "output complete" speaks the final reply (sound must be Voice) | off |
