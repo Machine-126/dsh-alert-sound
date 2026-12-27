@@ -6,7 +6,7 @@
   <a href="https://www.npmjs.com/package/@machine-126/dsh-alert-sound"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@machine-126/dsh-alert-sound" /></a>
   <a href="https://github.com/Machine-126/dsh-alert-sound/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Machine-126/dsh-alert-sound" /></a>
   <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
-  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh?activeTab=versions"><img alt="Supported DSH: 0.2.0-rc.2+" src="https://img.shields.io/badge/DSH-0.2.0--rc.2%2B-4d6bfe" /></a>
+  <a href="https://www.npmjs.com/package/@deepseek-ai/dsh?activeTab=versions"><img alt="Supported DSH: 0.3.0-rc.1+" src="https://img.shields.io/badge/DSH-0.3.0--rc.1%2B-4d6bfe" /></a>
   <br /><br />
   <a href="./README.md">中文</a> · <a href="./README.en.md"><b>English</b></a>
 </div>
@@ -91,11 +91,13 @@ Settings under **Settings → Alerts** are organized into four groups:
 
 ## Compatibility
 
+> Support policy: compatibility is guaranteed for the latest minor release and the previous minor release only (currently `0.3.0` – `0.4.0`); earlier versions are not guaranteed.
+
 | DSH version | Status |
 |---|---|
-| `0.3.0-rc.1` | Full support (verified on live host) |
-| `0.2.0-rc.2` – `0.2.2-rc.5` | Full support |
-| Older versions | Completion and error only; approvals and questions stay silent |
+| `0.4.0-rc.1` | Full support (verified on live host; adapted for `uiSession:sessionStatus`) |
+| `0.3.0-rc.1` – `0.3.0-rc.5` | Full support |
+| `< 0.3.0` | Unsupported (pin plugin `0.4.0` on older hosts) |
 
 ## FAQ
 

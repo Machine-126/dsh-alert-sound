@@ -4,6 +4,13 @@
 
 版本遵循 [语义化版本](https://semver.org/lang/zh-CN/)。核心里程碑：`0.4.0`（2026-12-13）聚焦日常防打扰（仅失焦提醒、临时静音）、Markdown 清洗朗读、设置页分组瘦身与文档重写；`0.3.x` 系列完成 DSH `0.1.2` → `0.3.0-rc.1` 兼容适配、宿主 UI 对齐与子 Agent 提醒过滤。
 
+## [0.4.1]
+
+### 修复（DSH 0.4.0-rc.1 适配）
+- **优先适配冒号服务键 `uiSession:sessionStatus`**：DSH `0.4.0-rc.1` 起将 Cordis 关联子服务键从 `.` 改为 `:`（`@deepseek-ai/cordis@4.3.0` 仅提供临时过渡归一化补丁 P19）。插件现优先读取并注入 `uiSession:sessionStatus`，同时保留 `uiSession.sessionStatus` 回退以兼容 DSH `0.3.0`，并在订阅绑定中按服务实例引用去重、幂等释放，避免过渡补丁导致重复订阅。
+- **清理 `ChatSnapshot.legacy` 及 `< 0.3.0` 兼容分支**：DSH `0.4.0-rc.1` 已移除 `ChatSnapshot.legacy`；`finalTextOf()` 现直接倒序读取 `chat.order` + `chat.nodes.get()` 下的 `assistant-step` 节点，同时移除面向 DSH `0.2.x` 的 `uiSession.sessionStatus` 属性回退与 3 秒延迟告警。
+- **明确兼容范围（DSH `0.3.0` – `0.4.0`）**：`engines.dsh` 提升为 `>=0.3.0-rc.1`，在 README（中/英）写明“仅保证当前及前一个次版本兼容”的维护策略（更早宿主可继续使用插件 `0.4.0`）。
+
 ## [0.4.0]
 
 ### 新增

@@ -4,6 +4,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). Key milestones: `0.4.0` (2026-12-13) focuses on day-to-day quietness (only-when-unfocused gating, temporary mute), Markdown-cleaned voice read-aloud, a grouped settings layout, and rewritten docs; the `0.3.x` run adapted the plugin from DSH `0.1.2` through `0.3.0-rc.1`, aligned UI primitives with the host, and added subagent noise filtering.
 
+## [0.4.1]
+
+### Fixed (DSH 0.4.0-rc.1 adaptation)
+- **Migrated to colon associated service key `uiSession:sessionStatus`**: starting with DSH `0.4.0-rc.1`, Cordis associated service keys switched from `.` to `:` (with `@deepseek-ai/cordis@4.3.0` providing only a temporary transition normalization patch, P19). The plugin now reads and injects `uiSession:sessionStatus` first while keeping `uiSession.sessionStatus` for DSH `0.3.0`, and deduplicates subscriptions by service instance reference with idempotent cleanup so P19 cannot cause double subscriptions.
+- **Removed `ChatSnapshot.legacy` and `< 0.3.0` fallbacks**: DSH `0.4.0-rc.1` dropped `ChatSnapshot.legacy`; `finalTextOf()` now walks `chat.order` directly via `chat.nodes.get()` for `assistant-step` nodes, and the `0.2.x` `uiSession.sessionStatus` property fallback and 3-second warning timer have been removed.
+- **Scoped compatibility to DSH `0.3.0` – `0.4.0`**: bumped `engines.dsh` to `>=0.3.0-rc.1` and documented the latest-plus-previous minor version support policy in `README.md` / `README.en.md` (older hosts can pin plugin `0.4.0`).
+
 ## [0.4.0]
 
 ### Added
